@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>特技爆増委員会</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: K-POPカフェイベントや古着屋のフライヤーみたいに、元気でちょっと生意気
+   IDEA: タブごとに色が変わるポスター。めくるとレインボーになる委員会の掲示板
+   PICTURE: ななめ立体のレインボーロゴ、サンバーストのガチャ、ステッカーを貼った辞令
+   COLOUR and TYPE: ミント/ライム/ピンク/スカイ/パープルのベタ塗り＋紺の太ふち / Anton＋Zen Kaku Gothic New
+   LAYOUT: 流れる帯 → 中央ロゴ → ピルの階級 → タブ → 英字見出しの各ページ */
+:root{color-scheme:light dark;--nv:light-dark(#1d1a4a,#0b0920);--ink:light-dark(#1d1a4a,#fff);--card:light-dark(#fff,#1d1a4a);--soft:light-dark(#f3f1ff,#2a2660);--mute:light-dark(#5b5780,#c9c4f0);--line:light-dark(#e6e2fb,#3b3680);--pk:#ff3d8b;--or:#ff8a00;--ye:#ffd60a;--mi:#00c9a7;--sk:#2fa8ff;--pu:#8b5cf6;--bg:light-dark(#e8261c,#7a120c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body[data-tab=gacha]{--bg:light-dark(#ff7ab8,#5a1636)}body[data-tab=list]{--bg:light-dark(#7cd4ff,#0f3a5c)}body[data-tab=card]{--bg:light-dark(#b49bff,#30206a)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M16 6l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z' fill='white' fill-opacity='.35'/%3E%3C/svg%3E");color:var(--ink);font:500 16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip;transition:background-color .35s}
+h1,h2,h3,.dg{font-family:"Zen Kaku Gothic New",sans-serif;font-weight:900;letter-spacing:.01em;line-height:1.2;margin:0}
+.en{font-family:Anton,"Zen Kaku Gothic New",sans-serif;font-weight:400;letter-spacing:.02em;line-height:1}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+.b{cursor:pointer;min-height:46px;border-radius:999px;border:3px solid var(--nv);background:var(--k,var(--pk));color:#fff;padding:0 22px;font-weight:900;box-shadow:0 4px 0 var(--nv);transition:transform .08s}
+.b:active{transform:translateY(3px);box-shadow:0 1px 0 var(--nv)}
+.b.w{background:var(--card);color:var(--ink)}
+.b:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--ye);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 max(4vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-tab="today">
+
+<style>
+.ticker{background:var(--nv);color:#fff;overflow:hidden;white-space:nowrap;border-bottom:3px solid var(--nv)}
+.ticker div{display:inline-block;padding:7px 0;font-size:15px;animation:tick 28s linear infinite}
+.ticker span{margin:0 14px}.ticker i{font-style:normal;color:var(--ye)}
+@keyframes tick{to{transform:translateX(-50%)}}
+.top{background:light-dark(#ffd60a,#5c4a00) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M16 6l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.8z' fill='white' fill-opacity='.45'/%3E%3C/svg%3E");border-bottom:3px solid var(--nv);padding:18px 0 20px}
+.hdr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px 36px;align-items:center}
+.brand{position:relative;padding:0 14px 22px 0;justify-self:start}
+.ribbon{position:absolute;right:0;bottom:0;background:#1d1a4a;color:#ffd60a;font-size:clamp(13px,1.6vw,17px);letter-spacing:.08em;padding:5px 12px 4px;border:3px solid #fff;outline:3px solid #1d1a4a;transform:rotate(-5deg);white-space:nowrap;z-index:2}
+.side{display:grid;gap:10px}
+@media(max-width:820px){.hdr{grid-template-columns:1fr;justify-items:center;text-align:center}.brand{justify-self:center}.pills,.tabs{justify-content:center}.meter{margin:0 auto}}
+.kick{display:inline-flex;gap:10px;align-items:center;font-size:18px;color:var(--ink)}
+.kick b{color:var(--pk);font-size:22px}
+.logo{position:relative;display:block;font-synthesis:none;font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;font-size:clamp(34px,6vw,64px);line-height:1.1;transform:skew(-9deg) rotate(-3deg);margin:0;padding:0 .1em}
+.logo span{position:relative;z-index:1;background:linear-gradient(100deg,#ff3d8b 8%,#ff8a00 26%,#ffd60a 42%,#00c9a7 60%,#2fa8ff 76%,#8b5cf6 92%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:2px #1d1a4a}
+.logo::before{content:attr(data-t);position:absolute;left:.1em;top:0;color:#1d1a4a;-webkit-text-stroke:12px #1d1a4a;transform:translate(6px,7px)}
+.logo::after{content:attr(data-t);position:absolute;left:.1em;top:0;color:#fff;-webkit-text-stroke:12px #fff}
+.ja{display:block;margin-top:4px;font-weight:900;color:var(--ink);font-size:15px;letter-spacing:.08em}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--ye);color:#1d1a4a;border:3px solid var(--nv);border-radius:999px;padding:3px 14px;font-weight:900;font-size:14px;white-space:nowrap}
+.pill b{font-family:Anton;font-size:19px;font-weight:400;letter-spacing:.03em;color:var(--pk)}
+.top .pill:not(.rk){background:#fff}
+.snd{cursor:pointer;font-family:inherit;min-height:36px}.snd[aria-pressed=false]{background:#d9d6ea!important;color:#5b5780}
+.pill.rk{background:var(--nv);color:#fff;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:16px}
+.meter{width:100%;max-width:460px;height:16px;background:#fff;border:3px solid var(--nv);border-radius:9px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff3d8b,#ff8a00,#ffd60a,#00c9a7,#2fa8ff,#8b5cf6);transition:width .6s}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.tabs button{cursor:pointer;min-height:48px;border-radius:16px;border:3px solid var(--nv);background:var(--card);color:var(--ink);padding:4px 16px;display:grid;line-height:1.1;box-shadow:0 4px 0 var(--nv)}
+.tabs button b{font-family:Anton;font-weight:400;font-size:20px;letter-spacing:.04em}
+.tabs button small{font-size:11px;font-weight:900}
+@media(max-width:520px){.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:6px}.tabs button{padding:4px 2px}.tabs button b{font-size:14px;letter-spacing:0}}
+.tabs button[aria-selected=true]{background:var(--nv);color:var(--ye);transform:translateY(3px);box-shadow:0 1px 0 var(--nv)}
+</style>
+<div class="ticker" aria-hidden="true"><div><span>SKILL BOOST COMMITTEE</span><i>★</i><span>SINCE 2026 · NO TALENT NEEDED</span><i>★</i><span>才能いらず、毎日ちょっと</span><i>★</i><span><b class="nskills" style="font-weight:inherit">50</b> SKILLS</span><i>★</i><span>ぜったい増える特技</span><i>★</i><span>SKILL BOOST COMMITTEE</span><i>★</i><span>SINCE 2026 · NO TALENT NEEDED</span><i>★</i><span>才能いらず、毎日ちょっと</span><i>★</i><span><b class="nskills" style="font-weight:inherit">50</b> SKILLS</span><i>★</i><span>ぜったい増える特技</span><i>★</i></div></div>
+<header class="top">
+  <div class="wrap hdr">
+    <div class="brand"><h1 class="logo" data-t="特技爆増委員会"><span>特技爆増委員会</span></h1><span class="ribbon en">SKILL BOOST COMMITTEE</span></div>
+    <div class="side">
+      <div class="pills"><span class="pill rk" id="rankName">新入り</span><span class="pill" id="rankInfo">習得 0 / 50</span><button class="pill snd" id="sndBtn" aria-pressed="true">🔊 音 ON</button></div>
+      <div class="meter"><i id="rankBar"></i></div>
+      <nav class="tabs" role="tablist" id="tabs"></nav>
+    </div>
+  </div>
+</header>
+
+<style>
+section[hidden]{display:none}
+.band{padding:clamp(26px,4vw,48px) 0 clamp(36px,5vw,60px)}
+.head{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-bottom:18px}
+.head .en{font-size:clamp(44px,9vw,84px);color:#fff;-webkit-text-stroke:3px var(--nv);paint-order:stroke fill;text-shadow:4px 4px 0 var(--nv)}
+.head .bar2{background:#111;color:#fff;font-family:"Zen Kaku Gothic New";font-weight:900;padding:6px 16px;font-size:clamp(18px,2.6vw,24px);letter-spacing:.04em;margin-bottom:0}
+.lead{margin:0 0 16px;font-weight:700;background:var(--card);display:inline-block;padding:4px 12px;border:3px solid var(--nv);border-radius:10px}
+.today{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.trow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 14px;align-items:center;background:var(--card);border:3px solid var(--nv);border-radius:22px;padding:16px;box-shadow:6px 6px 0 var(--nv)}
+.dot{width:52px;height:52px;border-radius:50%;background:var(--k);border:3px solid var(--nv);display:grid;place-items:center;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:22px;color:#fff}
+.trow h3{font-size:18px}
+.trow p{margin:2px 0 0;font-size:14px;color:var(--mute);font-weight:700}
+.trow .b,.trow .done{grid-column:1/-1}
+.done{font-weight:900;color:var(--k);text-align:center;padding:8px;border:3px dashed var(--k);border-radius:999px}
+.empty{background:var(--card);border:3px solid var(--nv);border-radius:24px;padding:28px;text-align:center;box-shadow:6px 6px 0 var(--nv);grid-column:1/-1}
+.streak{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+</style>
+<main>
+<section id="p-today" class="band"><div class="wrap">
+  <div class="head"><h2 class="en">TODAY'S STEP</h2><span class="bar2">きょうの1歩</span></div>
+  <p class="lead">入門した特技の、今日の課題。できたらハンコを押そう。</p>
+  <div class="streak" id="streak"></div>
+  <div class="today" id="todayList"></div>
+</div></section>
+
+<style>
+.gacha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.burst{position:relative;aspect-ratio:1/1;min-height:0;max-width:420px;width:100%;margin:0 auto;display:grid;place-items:center}
+.burst::before{content:"";position:absolute;inset:0;border-radius:50%;border:3px solid var(--nv);background:repeating-conic-gradient(#ffd60a 0 12deg,#fff 12deg 24deg,#3ee6d2 24deg 36deg,#fff 36deg 48deg,#2fa8ff 48deg 60deg,#fff 60deg 72deg);animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.machine{position:relative;width:70%;height:auto}
+.knob{transform-origin:130px 294px}
+.machine.turn .knob{animation:turn 1.1s ease-in-out}
+@keyframes turn{to{transform:rotate(720deg)}}
+.balls circle{transform-box:fill-box;transform-origin:center}
+.machine.turn .balls circle{animation:jig .2s ease-in-out 6 alternate}
+.machine.turn .balls circle:nth-child(2n){animation-delay:.07s;--x:-6px}.machine.turn .balls circle:nth-child(3n){animation-delay:.13s;--y:-16px}
+@keyframes jig{to{transform:translate(var(--x,5px),var(--y,-11px))}}
+.cap{opacity:0}
+.machine.drop .cap{animation:drop .8s ease-out forwards}
+@keyframes drop{0%{opacity:1;transform:translateY(-8px)}45%{transform:translateY(42px)}65%{transform:translateY(28px)}82%{transform:translateY(42px)}91%{transform:translateY(37px)}100%{opacity:1;transform:translateY(42px)}}
+.gov{position:fixed;inset:0;z-index:30;background:rgba(15,12,45,.8);display:grid;place-items:center;overflow:hidden;padding:16px}
+.gov[hidden]{display:none}
+.rays{position:absolute;left:50%;top:50%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,10,.28) 0 9deg,transparent 9deg 18deg);animation:spin 16s linear infinite;pointer-events:none}
+.gstage{position:relative;display:grid;place-items:center}
+.bigcap{position:relative;width:190px;height:190px;animation:capin .55s cubic-bezier(.3,1.6,.5,1) both,wob .25s .6s ease-in-out 4 alternate}
+.bigcap div{position:absolute;left:0;width:190px;height:95px;border:7px solid #1d1a4a}
+.bigcap .top{top:0;border-radius:95px 95px 0 0;background:var(--k);border-bottom-width:4px}
+.bigcap .top::after{content:"";position:absolute;left:30px;top:18px;width:46px;height:22px;border-radius:50%;background:rgba(255,255,255,.6);transform:rotate(-25deg)}
+.bigcap .bot{bottom:0;border-radius:0 0 95px 95px;background:#fff;border-top-width:4px}
+.bigcap.open{animation:none}
+.bigcap.open .top{animation:lid .6s ease-out forwards}.bigcap.open .bot{animation:bot .6s ease-in forwards}
+@keyframes capin{from{transform:scale(.1) rotate(-220deg)}}
+@keyframes wob{from{transform:rotate(-10deg)}to{transform:rotate(10deg)}}
+@keyframes lid{to{transform:translate(-90px,-240px) rotate(-60deg);opacity:0}}
+@keyframes bot{to{transform:translate(60px,240px) rotate(35deg);opacity:0}}
+.gcard{position:relative;background:var(--card);border:4px solid var(--nv);border-radius:30px;box-shadow:10px 10px 0 var(--k);padding:30px 26px 26px;width:min(92vw,580px);text-align:center;animation:cardin .5s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes cardin{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+.gcard .yg{display:table;margin-inline:auto!important;background:#1d1a4a;color:#fff;font-size:clamp(22px,4.5vw,30px);letter-spacing:.08em;padding:5px 18px 3px;border:3px solid #fff;outline:3px solid #1d1a4a;transform:rotate(-4deg);margin:0 0 16px}
+.gcard .yg b{color:#ffd60a;font-weight:400}
+.gcard .nm{font-size:clamp(30px,7vw,52px);line-height:1.15;margin:14px 0 10px;text-wrap:balance}
+.gcard>p.d{margin:0;font-weight:700;font-size:17px}
+.gcard .hanko{right:-14px;top:-22px;background:var(--card)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.chip{cursor:pointer;min-height:40px;border-radius:999px;border:3px solid var(--nv);background:var(--card);color:var(--ink);padding:0 14px;font-weight:900;font-size:14px}
+.chip[aria-pressed=true]{background:var(--k,var(--nv));color:#fff}
+.res{margin-top:18px;background:var(--card);border:3px solid var(--nv);border-radius:24px;padding:20px;position:relative;min-height:160px;box-shadow:6px 6px 0 var(--nv)}
+.res h3{font-size:24px;margin:10px 0 4px;padding-right:76px}
+.tag{display:inline-block;font-size:12px;font-weight:900;background:var(--k);color:#fff;border:2px solid var(--nv);border-radius:999px;padding:1px 10px;margin-right:4px}
+.tag.t{background:var(--ye);color:#1d1a4a}
+.hanko{position:absolute;right:16px;top:14px;width:70px;height:70px;border:4px solid var(--pk);color:var(--pk);border-radius:50%;display:grid;place-items:center;font-family:"Zen Kaku Gothic New";font-weight:900;font-size:13px;line-height:1.15;text-align:center;transform:rotate(-14deg);background:light-dark(#fff,transparent)}
+.hanko.popin{animation:pop .35s ease-out}
+@keyframes pop{from{transform:rotate(-14deg) scale(2.3);opacity:0}}
+.gtxt{background:var(--card);border:3px solid var(--nv);border-radius:24px;padding:20px;box-shadow:6px 6px 0 var(--nv)}
+@media(max-width:760px){.gacha{grid-template-columns:1fr}.burst{max-width:320px}}
+</style>
+<section id="p-gacha" class="band" hidden><div class="wrap">
+  <div class="head"><h2 class="en">SKILL GACHA</h2><span class="bar2">特技ガチャ</span></div>
+  <div class="gacha">
+  <div class="burst"><svg class="machine" id="machine" viewBox="0 0 300 340" aria-hidden="true" style="overflow:visible">
+    <rect x="58" y="182" width="184" height="138" rx="22" fill="#8b5cf6" stroke="#1d1a4a" stroke-width="6"/>
+    <rect x="58" y="230" width="184" height="34" fill="#ffd60a" stroke="#1d1a4a" stroke-width="6"/>
+    <text x="150" y="255" text-anchor="middle" font-family="Anton" font-size="24" fill="#1d1a4a" letter-spacing="2">GACHA!</text>
+    <circle cx="150" cy="106" r="92" fill="#fff" stroke="#1d1a4a" stroke-width="6"/>
+    <g class="balls" stroke="#1d1a4a" stroke-width="4">
+      <circle cx="104" cy="134" r="24" fill="#ff3d8b"/><circle cx="156" cy="150" r="24" fill="#ffd60a"/><circle cx="202" cy="120" r="22" fill="#00c9a7"/>
+      <circle cx="128" cy="90" r="22" fill="#2fa8ff"/><circle cx="182" cy="74" r="20" fill="#ff8a00"/><circle cx="104" cy="60" r="16" fill="#8b5cf6"/>
+    </g>
+        <rect x="196" y="280" width="36" height="28" rx="7" fill="#1d1a4a"/>
+    <g id="cap" class="cap"><path id="capTop" d="M202 294a12 12 0 0 1 24 0z" fill="#ff3d8b" stroke="#1d1a4a" stroke-width="3"/><path d="M202 294a12 12 0 0 0 24 0z" fill="#fff" stroke="#1d1a4a" stroke-width="3"/></g>
+    <g class="knob"><circle cx="130" cy="294" r="20" fill="#fff" stroke="#1d1a4a" stroke-width="5"/><rect x="126" y="278" width="8" height="32" rx="4" fill="#1d1a4a"/></g>
+  </svg></div>
+  <div>
+    <div class="gtxt">
+      <h3 style="font-size:22px">今日はどれにする？</h3><p style="margin:4px 0 0;font-weight:700">ジャンルとコースを選んで回してね（選ばなければ全部から）</p>
+      <div class="chips" id="gCat"></div>
+      <div class="chips" id="gLen"></div>
+      <button class="b" id="spin" style="--k:var(--pk);min-height:56px;font-size:18px;padding:0 32px">ガチャを回す ★</button>
+    </div>
+      </div>
+  </div>
+</div></section>
+
+<style>
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:14px}
+.sk{cursor:pointer;text-align:left;background:var(--card);border:3px solid var(--nv);border-radius:22px;padding:14px 16px 16px;box-shadow:5px 5px 0 var(--nv);display:grid;gap:7px;color:var(--ink);font:inherit;position:relative;transition:transform .12s}
+.sk:hover{transform:translate(-2px,-2px)}
+.sk::before{content:"";position:absolute;inset:0 0 auto;height:10px;background:var(--k);border-radius:18px 18px 0 0}
+.sk>span:first-child{margin-top:6px}
+.sk h3{font-size:17px}
+.sk p{margin:0;font-size:13px;color:var(--mute);font-weight:700}
+.bar{height:12px;background:var(--soft);border:2px solid var(--nv);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--k)}
+.sk .st{font-size:13px;font-weight:900}
+.tools{background:var(--card);border:3px solid var(--nv);border-radius:22px;padding:14px 16px;box-shadow:5px 5px 0 var(--nv)}
+.tools input{min-height:46px;border:3px solid var(--nv);border-radius:999px;padding:0 16px;background:var(--soft);width:100%}
+.cnt{font-family:Anton;font-size:28px;color:#fff;-webkit-text-stroke:2px var(--nv);paint-order:stroke fill;margin-bottom:10px}
+</style>
+<section id="p-list" class="band" hidden><div class="wrap">
+  <div class="head"><h2 class="en"><span class="nskills">50</span> SKILLS</h2><span class="bar2">特技一覧</span><span class="cnt" id="lCount" hidden></span></div>
+  <div class="tools"><input id="q" type="search" placeholder="特技をさがす" aria-label="特技をさがす"><div class="chips" id="lCat"></div><div class="chips" id="lLen" style="margin-bottom:0"></div></div>
+  <div class="list" id="list"></div>
+</div></section>
+
+<style>
+.jirei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:30px;align-items:start}
+.frm{background:var(--card);border:3px solid var(--nv);border-radius:24px;padding:20px;box-shadow:6px 6px 0 var(--nv)}
+.frm label{display:block;font-weight:900;font-size:14px;margin:12px 0 4px}
+.frm input,.frm select{width:100%;min-height:48px;border:3px solid var(--nv);border-radius:14px;padding:0 12px;background:var(--soft)}
+.msg{min-height:1.6em;font-weight:900;margin:8px 0 0}
+.paper{position:relative;background:#fffdf5;color:#1d1a4a;border:3px solid #1d1a4a;border-radius:8px;padding:34px 28px 40px 52px;box-shadow:8px 8px 0 #1d1a4a;transform:rotate(-1.2deg);background-image:linear-gradient(#e9e4ff 1px,transparent 1px);background-size:100% 34px}
+.paper::before{content:"";position:absolute;left:14px;top:20px;bottom:20px;width:16px;background:radial-gradient(circle,#1d1a4a 5px,transparent 6px) 0 0/16px 34px}
+.paper .eng{font-family:Anton;letter-spacing:.12em;font-size:14px;margin:0;color:#ff3d8b}
+.paper h3{font-size:40px;letter-spacing:.3em;margin:2px 0 0}
+.paper .who{font-size:21px;font-weight:900;margin:16px 0 8px}
+.paper .main{font-size:17px;line-height:2;margin:0;font-weight:700}
+.paper .main b{background:linear-gradient(transparent 55%,#ffd60a 55%)}
+.paper .foot{text-align:right;margin:20px 92px 0 0;font-weight:900;font-size:14px}
+.paper .hanko{top:auto;bottom:22px;right:20px;background:transparent}
+.tape{position:absolute;width:110px;height:30px;background:rgba(255,61,139,.55);border-left:2px dashed rgba(255,255,255,.6);border-right:2px dashed rgba(255,255,255,.6)}
+.tape.t1{top:-14px;left:30%;transform:rotate(-6deg)}
+.tape.t2{bottom:-12px;left:8%;transform:rotate(8deg);background:rgba(47,168,255,.55)}
+.stk{position:absolute;font-family:Anton;border:3px solid #1d1a4a;display:grid;place-items:center}
+.stk.s1{right:-16px;top:-18px;width:54px;height:54px;border-radius:50%;background:#ffd60a;font-size:26px;transform:rotate(12deg)}
+.stk.s2{right:70px;top:-16px;background:#00c9a7;color:#fff;padding:2px 10px;border-radius:8px;font-size:15px;letter-spacing:.06em;transform:rotate(5deg);-webkit-text-stroke:1px #1d1a4a}
+@media(max-width:760px){.jirei{grid-template-columns:1fr}.paper{padding-left:44px}}
+</style>
+<section id="p-card" class="band" hidden><div class="wrap">
+  <div class="head"><h2 class="en">CERTIFICATE</h2><span class="bar2">辞令</span></div>
+  <div class="jirei">
+  <div class="frm">
+    <p style="margin:0;font-weight:700">入門した特技で、SNSに使える任命書を作れます。</p>
+    <label for="cName">お名前</label><input id="cName" placeholder="名前を入れてね">
+    <label for="cSkill">特技</label><select id="cSkill"></select>
+      </div>
+  <div class="paper" id="paper"></div>
+  </div>
+</div></section>
+</main>
+
+<style>
+.room{position:fixed;inset:0;z-index:20;background:rgba(15,12,45,.6);display:grid;place-items:end center;padding-top:28px}
+.room[hidden]{display:none}
+.sheet{background:var(--card);width:min(100%,780px);max-height:100%;overflow:auto;border:3px solid var(--nv);border-bottom:0;border-radius:28px 28px 0 0;padding:0 0 44px}
+.sh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--k);padding:20px max(4vw,20px);border-bottom:3px solid var(--nv);color:#fff}
+.sh .tag{background:#fff;color:#1d1a4a}.sh .tag.t{background:var(--ye)}
+.sh h2{font-size:clamp(24px,4.5vw,34px);margin:10px 0 4px;-webkit-text-stroke:5px #1d1a4a;paint-order:stroke fill;text-shadow:3px 3px 0 #1d1a4a}
+.sh p{color:#fff!important;font-weight:900;text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.x{cursor:pointer;width:46px;height:46px;border-radius:50%;border:3px solid var(--nv);background:#fff;color:#1d1a4a;font-size:22px;font-weight:900;box-shadow:0 3px 0 var(--nv)}
+.sheet>:not(.sh){margin-left:max(4vw,20px);margin-right:max(4vw,20px)}
+.box{background:var(--soft);border:3px solid var(--nv);border-radius:20px;padding:16px;margin-top:16px}
+.box h4{margin:0 0 8px;font-size:15px;font-weight:900}
+.stamps{display:flex;flex-wrap:wrap;gap:6px}
+.stamps span{width:36px;height:36px;border-radius:50%;border:2px dashed var(--mute);display:grid;place-items:center;font-size:12px;font-weight:900;color:var(--mute)}
+.stamps span.on{border:2px solid var(--nv);color:#fff;font-family:"Zen Kaku Gothic New";font-weight:900;transform:rotate(-10deg)}
+.stamps span.now{border:3px solid var(--k);color:var(--ink)}
+.fc{background:var(--card);border:3px solid var(--nv);border-radius:22px;padding:22px;text-align:center;margin:12px 0;min-height:150px;display:grid;place-items:center;gap:8px;box-shadow:5px 5px 0 var(--k)}
+.fc .q{font-size:clamp(22px,4.5vw,30px);font-family:"Zen Kaku Gothic New";font-weight:900;line-height:1.35}
+.fc .a{font-size:clamp(20px,4vw,26px);font-weight:900;color:var(--k);-webkit-text-stroke:.5px var(--nv)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.newl{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.newl li{background:var(--card);border:2px solid var(--nv);border-radius:12px;padding:8px 12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
+.newl li b{color:var(--k)}
+.pin{width:100%;min-height:54px;border:3px solid var(--nv);border-radius:16px;padding:0 14px;font-family:Anton,ui-monospace,monospace;letter-spacing:.08em;font-size:22px;background:var(--card)}
+.digits{font-family:Anton,ui-monospace,monospace;font-size:22px;letter-spacing:.1em;word-break:break-all;margin:8px 0}
+.flash{height:160px;display:grid;place-items:center;background:var(--nv);color:var(--ye);border-radius:20px;font-family:Anton;font-size:clamp(64px,12vw,100px);margin:12px 0;border:3px solid var(--nv);box-shadow:inset 0 0 0 6px var(--k)}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--nv);border-radius:14px;padding:10px 12px 10px 50px;position:relative;font-weight:700}
+.steps li::before{content:counter(s);position:absolute;left:10px;top:8px;width:30px;height:30px;border-radius:50%;background:var(--soft);border:2px solid var(--nv);display:grid;place-items:center;font-family:Anton;font-size:15px}
+.steps li.ok::before{content:"✓";background:var(--k);color:#fff}
+.steps li.cur{box-shadow:4px 4px 0 var(--k)}
+.talk{background:var(--card);border:2px solid var(--nv);border-left:8px solid var(--k);padding:10px 14px;border-radius:12px;margin:0;font-weight:700}
+.ok-msg{font-weight:900;color:var(--k);font-size:18px;-webkit-text-stroke:.4px var(--nv)}
+.conf{position:fixed;top:-20px;width:10px;height:14px;z-index:40;pointer-events:none;animation:fall 1.3s ease-in forwards;border-radius:2px}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+.fever{position:fixed;left:50%;top:42%;z-index:41;pointer-events:none;font-family:Anton;font-size:clamp(64px,16vw,140px);color:#ffd60a;-webkit-text-stroke:5px #1d1a4a;paint-order:stroke fill;text-shadow:6px 6px 0 #ff3d8b;animation:fv 1.4s ease-out forwards}
+@keyframes fv{0%{transform:translate(-50%,-50%) rotate(-8deg) scale(.3);opacity:0}25%{transform:translate(-50%,-50%) rotate(-8deg) scale(1.1);opacity:1}75%{opacity:1}100%{transform:translate(-50%,-60%) rotate(-8deg) scale(1);opacity:0}}
+footer{background:var(--nv);color:#fff;padding:24px 0 40px;font-size:14px;font-weight:700}
+footer .en{font-size:28px;color:var(--ye)}
+</style>
+<div class="gov" id="gov" hidden><div class="rays"></div><div class="gstage" id="gstage"></div></div>
+<div class="room" id="room" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="rName"></div></div>
+
+<footer><div class="wrap row" style="justify-content:space-between"><span class="en">SKILL BOOST COMMITTEE ★</span><span class="row">記録はこのブラウザにだけ保存されます。<button class="b w" id="wipe" style="min-height:40px;font-size:14px">記録をリセット</button></span></div></footer>
+
+<script>
+{
+const PI='141592653589793238462643383279502884197169399375105820974944592307816406286208998628034825342117067982148086513282306647';
+const CAT={an:['暗記系','#ff3d8b','暗'],sh:['暗唱系','#ff8a00','唱'],ke:['計算系','#f5b800','計'],te:['手順系','#00c9a7','手'],ka:['書き・感覚系','#2fa8ff','感']};
+const RAIN=['#ff3d8b','#ff8a00','#ffc400','#00c9a7','#2fa8ff','#8b5cf6'];
+const P=s=>s.split(';').map(x=>x.split('|'));
+/* k: pairs=問答 / seq=順番 / say=言えたか / pi / flash / calc / check / timer */
+const S=[
+{id:'pi',n:'円周率30桁',c:'an',l:1,k:'pi',days:30,d:'1日1桁ずつ。1か月後には「3.14」の先を30桁。',g:'円周率を30桁言える'},
+{id:'yama',n:'山手線30駅を一周',c:'an',l:1,k:'seq',per:1,d:'東京から外回りで1日1駅。全部言えたら拍手が起きる。',g:'山手線の駅を一周言える',a:'東京;有楽町;新橋;浜松町;田町;高輪ゲートウェイ;品川;大崎;五反田;目黒;恵比寿;渋谷;原宿;代々木;新宿;新大久保;高田馬場;目白;池袋;大塚;巣鴨;駒込;田端;西日暮里;日暮里;鶯谷;上野;御徒町;秋葉原;神田'},
+{id:'sea',n:'東南アジア11か国の首都',c:'an',l:0,k:'pairs',per:2,qt:'{q}の首都は？',d:'旅行トークで強い。1日2か国。',g:'東南アジアの首都を全部言える',a:'タイ|バンコク;ベトナム|ハノイ;フィリピン|マニラ;インドネシア|ジャカルタ;マレーシア|クアラルンプール;シンガポール|シンガポール;ミャンマー|ネピドー;カンボジア|プノンペン;ラオス|ビエンチャン;ブルネイ|バンダルスリブガワン;東ティモール|ディリ'},
+{id:'sam',n:'南米12か国の首都',c:'an',l:0,k:'pairs',per:2,qt:'{q}の首都は？',d:'ブラジルの首都、リオじゃないって知ってた？',g:'南米の首都を全部言える',a:'ブラジル|ブラジリア;アルゼンチン|ブエノスアイレス;チリ|サンティアゴ;ペルー|リマ;コロンビア|ボゴタ;ベネズエラ|カラカス;エクアドル|キト;ボリビア|ラパス（憲法上はスクレ）;パラグアイ|アスンシオン;ウルグアイ|モンテビデオ;ガイアナ|ジョージタウン;スリナム|パラマリボ'},
+{id:'stan',n:'中央アジア5か国の首都',c:'an',l:0,k:'pairs',per:2,qt:'{q}の首都は？',d:'「〇〇スタン」をスラスラ言えるとかっこいい。',g:'中央アジアの国と首都を言える',a:'カザフスタン|アスタナ;ウズベキスタン|タシケント;キルギス|ビシュケク;タジキスタン|ドゥシャンベ;トルクメニスタン|アシガバット'},
+{id:'shogun',n:'江戸幕府15代将軍',c:'an',l:0,k:'pairs',per:3,qt:'{q}将軍は？',d:'家康から慶喜まで。1日3人で5日。',g:'徳川15代を順番に言える',a:'初代|徳川家康;2代|徳川秀忠;3代|徳川家光;4代|徳川家綱;5代|徳川綱吉;6代|徳川家宣;7代|徳川家継;8代|徳川吉宗;9代|徳川家重;10代|徳川家治;11代|徳川家斉;12代|徳川家慶;13代|徳川家定;14代|徳川家茂;15代|徳川慶喜'},
+{id:'sekki',n:'二十四節気',c:'an',l:1,k:'seq',per:1,d:'立春から大寒まで。季節のあいさつにも使える。',g:'二十四節気を全部言える',a:'立春（りっしゅん）;雨水（うすい）;啓蟄（けいちつ）;春分（しゅんぶん）;清明（せいめい）;穀雨（こくう）;立夏（りっか）;小満（しょうまん）;芒種（ぼうしゅ）;夏至（げし）;小暑（しょうしょ）;大暑（たいしょ）;立秋（りっしゅう）;処暑（しょしょ）;白露（はくろ）;秋分（しゅうぶん）;寒露（かんろ）;霜降（そうこう）;立冬（りっとう）;小雪（しょうせつ）;大雪（たいせつ）;冬至（とうじ）;小寒（しょうかん）;大寒（だいかん）'},
+{id:'tsuki',n:'和風月名（睦月〜師走）',c:'an',l:0,k:'pairs',per:4,qt:'{q}の和風月名は？',d:'睦月、如月…手紙やSNSでさりげなく使える。',g:'和風月名を12か月言える',a:'1月|睦月（むつき）;2月|如月（きさらぎ）;3月|弥生（やよい）;4月|卯月（うづき）;5月|皐月（さつき）;6月|水無月（みなづき）;7月|文月（ふみづき）;8月|葉月（はづき）;9月|長月（ながつき）;10月|神無月（かんなづき）;11月|霜月（しもつき）;12月|師走（しわす）'},
+{id:'sosu',n:'100までの素数25個',c:'an',l:0,k:'seq',per:4,d:'2、3、5、7…と97まで。理系っぽさが出る。',g:'100までの素数を全部言える',a:'2;3;5;7;11;13;17;19;23;29;31;37;41;43;47;53;59;61;67;71;73;79;83;89;97'},
+{id:'pow2',n:'2の累乗を20乗まで',c:'an',l:0,k:'pairs',per:3,qt:'2の{q}乗は？',d:'1024、2048…100万（1,048,576）まで倍々で。',g:'2の20乗まで言える',a:'1|2;2|4;3|8;4|16;5|32;6|64;7|128;8|256;9|512;10|1,024;11|2,048;12|4,096;13|8,192;14|16,384;15|32,768;16|65,536;17|131,072;18|262,144;19|524,288;20|1,048,576'},
+{id:'root',n:'√2・√3・√5を10桁',c:'an',l:0,k:'pairs',per:1,qt:'{q} は？',d:'語呂合わせで3日。ひとよひとよに…',g:'ルートを10桁まで言える',a:'√2|1.414213562（ひとよひとよにひとみごろ）;√3|1.732050807（ひとなみにおごれや）;√5|2.236067977（ふじさんろくおうむなく）'},
+{id:'greek',n:'ギリシャ文字24字',c:'an',l:0,k:'pairs',per:4,qt:'{q} の読み方は？',d:'α、β、γ…Ωまで。数学やブランド名でよく見る。',g:'ギリシャ文字を全部読める',a:'α|アルファ;β|ベータ;γ|ガンマ;δ|デルタ;ε|イプシロン;ζ|ゼータ;η|イータ;θ|シータ;ι|イオタ;κ|カッパ;λ|ラムダ;μ|ミュー;ν|ニュー;ξ|クシー（グザイ）;ο|オミクロン;π|パイ;ρ|ロー;σ|シグマ;τ|タウ;υ|ウプシロン;φ|ファイ;χ|カイ;ψ|プシー（プサイ）;ω|オメガ'},
+{id:'morse',n:'モールス信号A〜Z',c:'an',l:1,k:'pairs',per:1,qt:'{q} のモールス信号は？',d:'1日1文字。机をトントンたたいて名前を打てる。',g:'モールス信号でA〜Zを打てる',a:'A|・－;B|－・・・;C|－・－・;D|－・・;E|・;F|・・－・;G|－－・;H|・・・・;I|・・;J|・－－－;K|－・－;L|・－・・;M|－－;N|－・;O|－－－;P|・－－・;Q|－－・－;R|・－・;S|・・・;T|－;U|・・－;V|・・・－;W|・－－;X|－・・－;Y|－・－－;Z|－－・・'},
+{id:'kencho',n:'県名と県庁所在地が違うところ',c:'an',l:0,k:'pairs',per:3,qt:'{q}の県庁所在地は？',d:'「栃木の県庁所在地は？」に即答できる。',g:'県名と違う県庁所在地を全部言える',a:'北海道|札幌市;岩手県|盛岡市;宮城県|仙台市;茨城県|水戸市;栃木県|宇都宮市;群馬県|前橋市;埼玉県|さいたま市;神奈川県|横浜市;山梨県|甲府市;石川県|金沢市;愛知県|名古屋市;三重県|津市;滋賀県|大津市;兵庫県|神戸市;島根県|松江市;香川県|高松市;愛媛県|松山市;沖縄県|那覇市'},
+{id:'birth',n:'誕生石12か月',c:'an',l:0,k:'pairs',per:4,qt:'{q}の誕生石は？',d:'誕生日を聞いてすぐ答えられる、プレゼント選びにも。',g:'12か月の誕生石を言える',a:'1月|ガーネット;2月|アメジスト;3月|アクアマリン;4月|ダイヤモンド;5月|エメラルド;6月|パール（真珠）;7月|ルビー;8月|ペリドット;9月|サファイア;10月|オパール;11月|トパーズ;12月|ターコイズ'},
+{id:'sandai',n:'日本三大〇〇',c:'an',l:0,k:'pairs',per:2,qt:'{q}といえば？',d:'日本三景、三名園、三名泉…旅行の話で使える。',g:'日本三大〇〇を言える',a:'日本三景|松島・天橋立・宮島;日本三名園|兼六園・偕楽園・後楽園;日本三大祭り|祇園祭・天神祭・神田祭;日本三名瀑|華厳の滝・袋田の滝・那智の滝;日本三名泉|有馬温泉・草津温泉・下呂温泉;日本三霊山|富士山・立山・白山;日本三大松原|虹の松原・三保の松原・気比の松原'},
+{id:'hyaku',n:'百人一首の一字決まり7首',c:'an',l:0,k:'pairs',per:1,qt:'{q}…',d:'「むすめふさほせ」。最初の1文字で下の句が出る。',g:'一字決まりの7首を言える',a:'む：村雨の露もまだ干ぬ槇の葉に|霧立ちのぼる秋の夕暮れ;す：住の江の岸による波よるさへや|夢の通ひ路人目よくらむ;め：めぐり逢ひて見しやそれともわかぬ間に|雲隠れにし夜半の月かな;ふ：吹くからに秋の草木のしをるれば|むべ山風を嵐といふらむ;さ：さびしさに宿を立ち出でてながむれば|いづこも同じ秋の夕暮れ;ほ：ほととぎす鳴きつる方をながむれば|ただ有明の月ぞ残れる;せ：瀬をはやみ岩にせかるる滝川の|われても末に逢はむとぞ思ふ'},
+{id:'seiza',n:'12星座の誕生日',c:'an',l:0,k:'pairs',per:3,qt:'{q}座の期間は？',d:'誕生日を聞いて「じゃあ〇〇座だ！」を即答。',g:'誕生日から星座を即答できる',a:'おひつじ|3/21〜4/19;おうし|4/20〜5/20;ふたご|5/21〜6/21;かに|6/22〜7/22;しし|7/23〜8/22;おとめ|8/23〜9/22;てんびん|9/23〜10/23;さそり|10/24〜11/22;いて|11/23〜12/21;やぎ|12/22〜1/19;みずがめ|1/20〜2/18;うお|2/19〜3/20'},
+{id:'metro',n:'東京メトロ9路線の色と記号',c:'an',l:0,k:'pairs',per:3,qt:'{q}の色と記号は？',d:'駅の看板を見ずに路線カラーが言える。',g:'メトロ9路線の色と記号を言える',a:'銀座線|オレンジ・G;丸ノ内線|レッド・M;日比谷線|シルバー・H;東西線|スカイブルー・T;千代田線|グリーン・C;有楽町線|ゴールド・Y;半蔵門線|パープル・Z;南北線|エメラルド・N;副都心線|ブラウン・F'},
+{id:'money',n:'世界の通貨',c:'an',l:0,k:'pairs',per:3,qt:'{q}の通貨は？',d:'タイはバーツ、ベトナムはドン。旅行やニュースの話で強い。',g:'世界の通貨を言える',a:'アメリカ|ドル;イギリス|ポンド;中国|元（人民元）;韓国|ウォン;タイ|バーツ;ベトナム|ドン;インド|ルピー;インドネシア|ルピア;マレーシア|リンギット;フィリピン|ペソ;メキシコ|ペソ;ブラジル|レアル;ロシア|ルーブル;スイス|フラン;トルコ|リラ;南アフリカ|ランド'},
+{id:'ku23',n:'東京23区を全部言う',c:'an',l:0,k:'seq',per:3,d:'千代田区から江戸川区まで、区の番号順に1日3区。',g:'東京23区を全部言える',a:'千代田区;中央区;港区;新宿区;文京区;台東区;墨田区;江東区;品川区;目黒区;大田区;世田谷区;渋谷区;中野区;杉並区;豊島区;北区;荒川区;板橋区;練馬区;足立区;葛飾区;江戸川区'},
+{id:'nanakusa',n:'春の七草・秋の七草',c:'an',l:0,k:'seq',per:4,d:'「せり・なずな…」は聞いたことあっても、秋まで言える人は少ない。',g:'春と秋の七草を言える',a:'春：せり;春：なずな;春：ごぎょう;春：はこべら;春：ほとけのざ;春：すずな;春：すずしろ;秋：はぎ;秋：ききょう;秋：くず;秋：なでしこ;秋：おばな（すすき）;秋：おみなえし;秋：ふじばかま'},
+{id:'jikkan',n:'十干（甲・乙・丙・丁…）',c:'an',l:0,k:'pairs',per:4,qt:'{q} の読み方は？',d:'甲乙丙丁…の10個と、きのえ・きのとの読み方。',g:'十干を順番に読み方つきで言える',a:'甲|きのえ（こう）;乙|きのと（おつ）;丙|ひのえ（へい）;丁|ひのと（てい）;戊|つちのえ（ぼ）;己|つちのと（き）;庚|かのえ（こう）;辛|かのと（しん）;壬|みずのえ（じん）;癸|みずのと（き）'},
+{id:'haya',n:'早口言葉10個',c:'sh',l:1,k:'say',per:1,d:'1日1つ。3回連続でかまずに言えたらクリア。',g:'早口言葉を10個3回連続で言える',a:'生麦生米生卵;赤巻紙青巻紙黄巻紙;隣の客はよく柿食う客だ;東京特許許可局;坊主が屏風に上手に坊主の絵を描いた;すもももももももものうち;新春シャンソンショー;バスガス爆発;除雪車除雪作業中;骨粗鬆症訴訟勝訴'},
+{id:'jugem',n:'寿限無',c:'sh',l:0,k:'seq',per:2,d:'落語の長〜い名前。言い切ると盛り上がる。',g:'寿限無を最後まで言える',a:'寿限無 寿限無;五劫の擦り切れ;海砂利水魚の;水行末 雲来末 風来末;食う寝る処に住む処;やぶら小路の藪柑子;パイポ パイポ パイポのシューリンガン;シューリンガンのグーリンダイ;グーリンダイのポンポコピーのポンポコナーの;長久命の長助'},
+{id:'iroha',n:'いろは歌',c:'sh',l:0,k:'seq',per:3,d:'ひらがな全部を1回ずつ使った歌。3日で言える。',g:'いろは歌を言える',a:'いろはにほへと;ちりぬるを;わかよたれそ;つねならむ;うゐのおくやま;けふこえて;あさきゆめみし;ゑひもせす'},
+{id:'heike',n:'平家物語の冒頭',c:'sh',l:0,k:'seq',per:2,d:'「祇園精舎の鐘の声」から。教養ネタの定番。',g:'平家物語の冒頭を言える',a:'祇園精舎の鐘の声;諸行無常の響きあり;沙羅双樹の花の色;盛者必衰の理をあらはす;おごれる人も久しからず;ただ春の夜の夢のごとし;たけき者もつひには滅びぬ;ひとへに風の前の塵に同じ'},
+{id:'makura',n:'枕草子「春はあけぼの」',c:'sh',l:0,k:'seq',per:2,d:'春と夏の段を4日で。',g:'枕草子の冒頭を言える',a:'春はあけぼの;やうやう白くなりゆく山ぎは;少し明かりて;紫だちたる雲の細くたなびきたる;夏は夜;月のころはさらなり;闇もなほ;蛍の多く飛びちがひたる'},
+{id:'kenpo',n:'日本国憲法 前文（第1段落）',c:'sh',l:1,k:'seq',per:1,d:'1日ひとフレーズで2週間。言えたら一目置かれる。',g:'憲法前文の第1段落を言える',a:'日本国民は、正当に選挙された国会における代表者を通じて行動し、;われらとわれらの子孫のために、;諸国民との協和による成果と、;わが国全土にわたつて自由のもたらす恵沢を確保し、;政府の行為によつて再び戦争の惨禍が起ることのないやうにすることを決意し、;ここに主権が国民に存することを宣言し、;この憲法を確定する。;そもそも国政は、国民の厳粛な信託によるものであつて、;その権威は国民に由来し、;その権力は国民の代表者がこれを行使し、;その福利は国民がこれを享受する。;これは人類普遍の原理であり、;この憲法は、かかる原理に基くものである。;われらは、これに反する一切の憲法、法令及び詔勅を排除する。'},
+{id:'flash',n:'フラッシュ暗算',c:'ke',l:1,k:'flash',days:10,d:'レベル1はめちゃゆっくり。1日1レベルずつ速くなる。',g:'2桁10口のフラッシュ暗算ができる'},
+{id:'x11',n:'2桁×11の暗算',c:'ke',l:0,k:'calc',days:3,d:'両端はそのまま、真ん中に足した数。43×11＝4(4+3)3＝473。',g:'2桁×11を一瞬で答えられる'},
+{id:'sq20',n:'11〜20の二乗',c:'ke',l:0,k:'pairs',per:4,qt:'{q}² は？',d:'121、144、169…400まで。暗算が一気に速くなる。',g:'20までの二乗を言える',a:'11|121;12|144;13|169;14|196;15|225;16|256;17|289;18|324;19|361;20|400'},
+{id:'sq5',n:'「5で終わる2桁」の二乗',c:'ke',l:0,k:'calc',days:3,d:'35²＝3×4の後ろに25で1225。コツを知れば一瞬。',g:'5で終わる2桁の二乗を即答できる'},
+{id:'tax',n:'税込み価格（10%）を即答',c:'ke',l:0,k:'calc',days:3,d:'1,280円→1,408円。値段に1割を足すだけ。',g:'税込み価格を即答できる'},
+{id:'k19',n:'19×19の段',c:'ke',l:1,k:'calc',days:9,d:'1日1段（11の段〜19の段）。インドの子どもも覚えてる。',g:'19×19まで暗算できる'},
+{id:'mul2',n:'2桁×2桁の暗算',c:'ke',l:1,k:'calc',days:30,d:'2桁×1桁から始めて、1か月で2桁×2桁。',g:'2桁×2桁を暗算できる'},
+{id:'coin',n:'コイン消し',c:'te',l:0,k:'check',d:'手の中の100円玉が消える。フレンチドロップという技。',g:'コインを消せる',a:'左手の指先でコインを横向きに軽くつまむ（手のひらは上）;右手でコインを上からつかむ「ふり」をして、そのすきにコインを左手の手のひらへ落とす;右手はにぎったまま離し、目線も右手に向ける（左手は自然に下げる）;鏡の前で、どの角度から見えるか確認する;人に見せて、右手を開いて「消えた！」'},
+{id:'gomu',n:'輪ゴムが指を移動するマジック',c:'te',l:0,k:'check',d:'人差し指と中指の輪ゴムが、一瞬で薬指と小指へ。',g:'輪ゴムを瞬間移動させられる',a:'輪ゴムを人差し指と中指の付け根にかける;手のひら側で輪ゴムを引っぱり、4本の指先を全部輪の中に入れてにぎる;手をパッと開くと、輪ゴムが薬指と小指に移る;逆向き（薬指・小指→人差し指・中指）も同じ方法でできる;もう1本の輪ゴムを指先にからめて「出られない」演出を足す'},
+{id:'hashi',n:'箸袋で箸置き',c:'te',l:0,k:'check',d:'飲み会ですぐできる。結ぶだけでかわいい箸置き。',g:'箸袋で箸置きを作れる',a:'箸袋を縦に半分に折る;さらに縦に半分に折って細長くする;真ん中でひと結びして、両端を整える'},
+{id:'oshi',n:'おしぼりでうさぎ',c:'te',l:0,k:'check',d:'おしぼり1本で耳つきのうさぎ。子どもにもウケる。',g:'おしぼりでうさぎを作れる',a:'おしぼりを広げ、端からくるくる細く巻いて棒にする;棒を真ん中で二つ折りにする;折り目側を頭にして、両端をまとめてひと結びする;結び目の先の2本を耳にして立て、形を整える'},
+{id:'bara',n:'紙ナプキンでバラ',c:'te',l:0,k:'check',d:'カフェの紙ナプキン1枚でバラの花。',g:'紙ナプキンでバラを作れる',a:'紙ナプキンを1枚に広げる;長い辺を2cmほど折り返す;折り返した側を上にして、指に巻きつけるようにゆるくくるくる巻く;巻き終わりの下をねじって茎にする;茎の途中を少し広げて葉っぱにする'},
+{id:'pen',n:'ペン回し（ノーマル）',c:'te',l:1,k:'check',d:'親指のまわりを1回転。毎日5分で10日。',g:'ペン回しを10回連続でできる',a:'親指・人差し指・中指でペンを持つ形を覚える;中指でペンの後ろを押して、親指の上で半回転させてみる;ベッドの上で、落としてOKで5分くり返す;親指のまわりを1回転させる;回ったペンを親指と人差し指の間でキャッチする;1回成功させる;3回成功させる;2回連続で回す;5回連続で回す;10回連続でノーミス'},
+{id:'tsuru',n:'見ずに折り鶴',c:'te',l:1,k:'check',d:'目を閉じたまま鶴ができあがる。地味にすごい。',g:'目を閉じて折り鶴を折れる',a:'見ながら1羽折って手順を確認する;見ながら3羽折る;1分以内に折る;正方基本形まで目を閉じて折る;鶴の基本形まで目を閉じて折る;最後まで目を閉じて完成させる;目を閉じて1分以内に折る'},
+{id:'kagami',n:'鏡文字で名前',c:'ka',l:0,k:'check',d:'左右反対の文字をスラスラ。鏡に映すと読める。',g:'鏡文字で名前を書ける',a:'名前を紙に書いて、裏から透かして見る;透けた字をなぞって書く;見ながら鏡文字で書く;何も見ないで鏡文字で書く'},
+{id:'hitofude',n:'一筆書きで星や動物',c:'ka',l:0,k:'check',d:'ペンを離さず一気に描く。お題をもらって即興で。',g:'お題を一筆書きで描ける',a:'星を一筆で描く;ハートとうさぎの顔を一筆で描く;ネコと魚を一筆で描く;お題をもらってその場で一筆書きする'},
+{id:'sw10',n:'ストップウォッチ10.00秒',c:'ka',l:1,k:'timer',days:14,target:10000,tol:300,d:'数字は3秒で消える。毎日やって10.00を狙う。',g:'ストップウォッチを10秒ぴったりで止められる'},
+{id:'hidari',n:'利き手と逆で名前',c:'ka',l:1,k:'check',d:'2週間で、逆の手でもふつうに見える字に。',g:'利き手と逆の手で名前を書ける',a:'縦線と横線を10本ずつ;丸とカーブを10個;名前の1文字目を10回;名前の2文字目を10回;名前の3文字目を10回;名前の残りの文字を10回ずつ;苗字を5回;下の名前を5回;フルネームを5回;お手本をなぞって3回;見ないで3回;ゆっくりていねいに3回;ふつうの速さで3回;利き手の字と並べて比べる'},
+{id:'maru',n:'フリーハンドできれいな円',c:'ka',l:1,k:'check',d:'ホワイトボードにきれいな円。先生っぽい特技。',g:'フリーハンドできれいな円を描ける',a:'手首を固定して、ひじで描く練習;大きな円を10個;中くらいの円を10個;小さな円を10個;一周をすばやく一筆で;描き始めと終わりをぴったり合わせる;コンパスの円と重ねて比べる;目を閉じて1個描く;人前で1個描いてみる;ホワイトボードで本番'}
+];
+S.forEach(s=>{if(s.a){s.items=s.k==='pairs'?P(s.a):s.a.split(';');if(!s.days)s.days=s.k==='check'?s.items.length:Math.ceil(s.items.length/s.per)}});
+const FL=[[1,3,1500],[1,5,1200],[1,5,900],[1,10,900],[1,10,600],[2,3,1200],[2,5,1000],[2,5,700],[2,10,800],[2,10,500]];
+const RANKS=[[0,'新入り'],[1,'平委員'],[3,'書記'],[6,'会計'],[10,'副委員長'],[18,'委員長'],[30,'名誉委員長'],[50,'伝説の委員長']];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const col=s=>CAT[s.c][1];
+let st={c:{},name:'',pi:0};
+try{const v=JSON.parse(localStorage.getItem('tokugi2')||'null');if(v)st=Object.assign(st,v)}catch(e){}
+Object.keys(st.c).forEach(k=>{if(!S.some(x=>x.id===k))delete st.c[k]});
+const save=()=>{try{localStorage.setItem('tokugi2',JSON.stringify(st))}catch(e){}};
+const co=id=>st.c[id];
+const done=s=>co(s.id)&&co(s.id).stamps.length>=s.days;
+const stampedToday=s=>co(s.id)&&co(s.id).stamps.includes(today());
+const dayOf=s=>{const c=co(s.id);if(!c)return 1;return Math.min(s.days,c.stamps.length+(stampedToday(s)?0:1))};
+const lenTag=s=>s.l?`🐢 長期型・${s.days}日`:`🐇 短期型・${s.days}日`;
+
+function renderRank(){
+  const got=S.filter(done).length;let i=0;RANKS.forEach((r,k)=>{if(got>=r[0])i=k});
+  const nx=RANKS[i+1];$('rankName').textContent=RANKS[i][1];
+  $('rankBar').style.width=nx?((got-RANKS[i][0])/(nx[0]-RANKS[i][0])*100)+'%':'100%';
+  $('rankInfo').textContent=`習得 ${got} / ${S.length}・${nx?`あと${nx[0]-got}個で${nx[1]}`:'最高位！'}`;
+}
+const TABS=[['today','TODAY','きょう'],['gacha','GACHA','ガチャ'],['list','SKILLS','一覧'],['card','CERTIFICATE','辞令']];
+$('tabs').innerHTML=TABS.map(t=>`<button role="tab" data-t="${t[0]}"><b>${t[1]}</b><small>${t[2]}</small></button>`).join('');
+function show(t){if(!TABS.some(x=>x[0]===t))t='today';TABS.forEach(x=>$('p-'+x[0]).hidden=x[0]!==t);document.body.dataset.tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t))}
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)location.hash=b.dataset.t};
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+
+/* today */
+function renderToday(){
+  const act=S.filter(s=>co(s.id)&&!done(s));
+  const days=new Set();Object.values(st.c).forEach(c=>c.stamps.forEach(d=>days.add(d)));
+  let n=0;const d=new Date();if(!days.has(today()))d.setDate(d.getDate()-1);
+  while(days.has(`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`)){n++;d.setDate(d.getDate()-1)}
+  const tot=Object.values(st.c).reduce((a,c)=>a+c.stamps.length,0);
+  $('streak').innerHTML=`<span class="pill">連続 <b>${n}</b> 日</span><span class="pill">ハンコ <b>×${tot}</b></span><span class="pill">修行中 <b>${act.length}</b></span>`;
+  $('todayList').innerHTML=act.length?act.map(s=>`<div class="trow" style="--k:${col(s)}"><div class="dot">${CAT[s.c][2]}</div>
+    <div><h3>${esc(s.n)}</h3><p>${dayOf(s)}日目 / ${s.days}日・${esc(todayTask(s))}</p></div>
+    ${stampedToday(s)?'<span class="done">今日はハンコ済み ✓</span>':`<button class="b" style="--k:${col(s)}" data-open="${s.id}">練習する</button>`}</div>`).join('')
+    :`<div class="empty"><h3 style="font-size:20px">まだ入門していません</h3><p style="color:var(--mute)">ガチャか一覧から、気になる特技に入門しよう。</p><button class="b" data-go="gacha" style="--k:var(--pk)">ガチャを回す ★</button></div>`;
+}
+function todayTask(s){
+  const d=dayOf(s);
+  if(s.k==='pi')return`今日は${d}桁目まで`;
+  if(s.k==='flash'){const f=FL[d-1];return`レベル${d}：${f[0]}桁×${f[1]}口`}
+  if(s.k==='calc')return`${calcLabel(s,d)}を5問正解`;
+  if(s.k==='timer')return`誤差${s.tol/1000}秒以内でストップ`;
+  if(s.k==='check')return s.items[d-1];
+  const u=Math.min(s.items.length,d*s.per);return`${u}個目まで覚える`;
+}
+$('todayList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.go)location.hash=b.dataset.go;else openRoom(b.dataset.open)};
+
+/* filters */
+function chips(el,sel,len){
+  el.innerHTML=len?[['s','🐇 短期型'],['l','🐢 長期型']].map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${sel.has(k)}">${t}</button>`).join('')
+    :Object.entries(CAT).map(([k,v])=>`<button class="chip" style="--k:${v[1]}" data-k="${k}" aria-pressed="${sel.has(k)}">${v[0]}</button>`).join('');
+}
+const pass=(s,c,l)=>(!c.size||c.has(s.c))&&(!l.size||l.has(s.l?'l':'s'));
+function bindChips(el,sel,len,cb){chips(el,sel,len);el.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;sel.has(k)?sel.delete(k):sel.add(k);chips(el,sel,len);cb&&cb()}}
+const gC=new Set(),gL=new Set(),lC=new Set(),lL=new Set();
+bindChips($('gCat'),gC,0);bindChips($('gLen'),gL,1);bindChips($('lCat'),lC,0,renderList);bindChips($('lLen'),lL,1,renderList);
+
+/* sound */
+let AC=null;
+const snd=()=>st.snd!==false;
+function ac(){if(!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,d,type,v,f2){const a=ac();if(!a)return;const t=a.currentTime+t0,o=a.createOscillator(),g=a.createGain();o.type=type||'square';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v||.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03)}
+const SFX={
+  tick(){for(let i=0;i<11;i++)tone(i%2?1500:1900,i*.1,.03,'square',.05)},
+  bounce(){[[0,520],[.36,440],[.66,360]].forEach(([t,f])=>tone(f,t,.13,'sine',.3,170))},
+  pop(){tone(260,0,.13,'sine',.4,1000);[1047,1319,1568,2093,2637].forEach((f,i)=>tone(f,.13+i*.06,.2,'triangle',.12))},
+  stamp(){tone(130,0,.16,'sine',.55,55);[523,659,784,1047].forEach((f,i)=>tone(f,.16+i*.09,i===3?.35:.16,'square',.07))},
+  complete(){tone(130,0,.16,'sine',.55,55);[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,.16+i*.12,i===6?.6:.17,'square',.07))},
+  ok(){tone(880,0,.12,'sine',.25);tone(1318,.12,.28,'sine',.25)},
+  ng(){tone(170,0,.12,'sawtooth',.1);tone(150,.17,.2,'sawtooth',.1)}
+};
+const sfx=k=>{try{if(snd())SFX[k]()}catch(e){}};
+function drawSnd(){const b=$('sndBtn');b.setAttribute('aria-pressed',snd());b.textContent=snd()?'🔊 音 ON':'🔇 音 OFF'}
+$('sndBtn').onclick=()=>{st.snd=!snd();save();drawSnd();if(snd())sfx('ok')};
+drawSnd();
+
+/* gacha */
+let lastG=null,gPick=null,gT=[];
+const gClear=()=>{gT.forEach(clearTimeout);gT=[]};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('spin').onclick=runG;
+function runG(){
+  const pool=S.filter(s=>pass(s,gC,gL));if(!pool.length)return;
+  let p=pool[rnd(0,pool.length-1)];if(pool.length>1)while(p===lastG)p=pool[rnd(0,pool.length-1)];lastG=gPick=p;
+  const m=$('machine');gClear();m.classList.remove('turn','drop');void m.getBoundingClientRect();
+  $('capTop').setAttribute('fill',col(p));$('spin').disabled=true;
+  if(calm){showG();sfx('pop');return}
+  m.classList.add('turn');sfx('tick');
+  gT.push(setTimeout(()=>{m.classList.add('drop');sfx('bounce')},1100));
+  gT.push(setTimeout(openCap,2000));
+}
+function openCap(){
+  const g=$('gov');g.hidden=false;g.style.setProperty('--k',col(gPick));
+  $('gstage').innerHTML='<div class="bigcap" id="bc"><div class="top"></div><div class="bot"></div></div>';
+  gT.push(setTimeout(()=>{const b=$('bc');if(b){b.classList.add('open');confetti();sfx('pop')}},1600));
+  gT.push(setTimeout(showG,2100));
+}
+function showG(){
+  gClear();const p=gPick,g=$('gov');g.hidden=false;g.style.setProperty('--k',col(p));
+  $('machine').classList.remove('turn','drop');$('spin').disabled=false;
+  $('gstage').innerHTML=`<div class="gcard"><p class="en yg">YOU GOT<b>!</b></p><span class="tag">${CAT[p.c][0]}</span><span class="tag t">${lenTag(p)}</span>
+    <h2 class="nm">${esc(p.n)}</h2><p class="d">${esc(p.d)}</p><div class="hanko popin">今日の<br>特技</div>
+    <div class="row" style="justify-content:center;margin-top:20px"><button class="b" data-a="open" style="min-height:54px;font-size:17px">${co(p.id)?'練習する':'入門する'}</button><button class="b w" data-a="again">もう1回まわす</button><button class="b w" data-a="close">とじる</button></div></div>`;
+  const f=$('gstage').querySelector('button');if(f)f.focus();
+}
+function closeG(){gClear();$('gov').hidden=true;$('machine').classList.remove('turn','drop');$('spin').disabled=false}
+$('gov').onclick=e=>{const b=e.target.closest('button');
+  if(b){const a=b.dataset.a,p=gPick;if(a==='again'){closeG();runG()}else{closeG();if(a==='open')openRoom(p.id)}return}
+  if(!$('gstage').querySelector('.gcard'))showG();else if(!e.target.closest('.gcard'))closeG()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('gov').hidden)closeG()});
+
+/* list */
+$('q').oninput=renderList;
+function renderList(){
+  const q=$('q').value.trim();const it=S.filter(s=>pass(s,lC,lL)&&(!q||(s.n+s.d).includes(q)));
+  $('lCount').textContent=`${it.length}個`;
+  $('list').innerHTML=it.length?it.map(s=>{const c=co(s.id),n=c?c.stamps.length:0;return`<button class="sk" style="--k:${col(s)}" data-open="${s.id}">
+    <span><span class="tag">${CAT[s.c][0]}</span><span class="tag t">${lenTag(s)}</span></span>
+    <h3>${esc(s.n)}</h3><p>${esc(s.d)}</p><div class="bar"><i style="width:${n/s.days*100}%"></i></div>
+    <span class="st">${done(s)?'🎉 習得！':c?`修行中 ${n}/${s.days}日`:'未入門'}</span></button>`}).join(''):'<p>見つかりませんでした。</p>';
+}
+$('list').onclick=e=>{const b=e.target.closest('[data-open]');if(b)openRoom(b.dataset.open)};
+
+/* room */
+let R=null,tmr=[];
+const clearT=()=>{tmr.forEach(clearTimeout);tmr=[]};
+function openRoom(id){const s=S.find(x=>x.id===id);if(!s)return;R={s,mode:'top'};$('room').hidden=false;document.body.style.overflow='hidden';drawRoom();$('sheet').scrollTop=0}
+function closeRoom(){clearT();R=null;$('room').hidden=true;document.body.style.overflow='';renderAll()}
+$('room').onclick=e=>{if(e.target===$('room'))closeRoom()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&R)closeRoom()});
+function stampHTML(s){const c=co(s.id),n=c?c.stamps.length:0,cur=dayOf(s);
+  return`<div class="stamps">${Array.from({length:s.days},(_,i)=>i<n?`<span class="on" style="background:${RAIN[i%6]}">済</span>`:`<span class="${c&&i===cur-1&&!stampedToday(s)?'now':''}">${i+1}</span>`).join('')}</div>`}
+function drawRoom(){
+  const s=R.s,c=co(s.id),k=col(s);$('sheet').style.setProperty('--k',k);
+  let h=`<div class="sh"><div><span class="tag">${CAT[s.c][0]}</span><span class="tag t">${lenTag(s)}</span><h2 id="rName">${esc(s.n)}</h2><p style="margin:0;color:var(--mute)">${esc(s.d)}</p></div><button class="x" id="rx" aria-label="閉じる">×</button></div>`;
+  if(!c){
+    h+=`<div class="box"><h4>ゴール</h4><p style="margin:0">${esc(s.g)}ようになる（${s.days}日コース）</p></div>
+    ${s.k==='check'?`<div class="box"><h4>ステップ</h4><ol class="steps">${s.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`:''}${allList(s)}
+    
+    <div class="row" style="margin-top:18px"><button class="b" id="join" style="min-height:54px;font-size:18px;padding:0 30px">入門する</button></div>`;
+  }else{
+    h+=`<div class="box"><h4>スタンプカード（${c.stamps.length} / ${s.days}日）</h4>${stampHTML(s)}</div>`;
+    if(done(s))h+=`<p class="ok-msg" style="margin:14px 0 0">🎉 習得しました！ 辞令を発行できます。下でいつでも復習できます。</p>`;
+    else if(stampedToday(s))h+=`<p class="ok-msg" style="margin:14px 0 0">今日のハンコは押しました。また明日！（復習はいつでもOK）</p>`;
+    else h+=`<div class="box"><h4>きょうの課題（${dayOf(s)}日目）</h4><p style="margin:0;font-weight:800">${esc(todayTask(s))}</p></div>`;
+    h+=`<div id="prac"></div>
+    <div class="row" style="margin-top:14px"><button class="b w" id="quit">入門をやめる</button></div>`;
+  }
+  $('sheet').innerHTML=h;
+  $('rx').onclick=closeRoom;
+  if(!c){$('join').onclick=()=>{st.c[s.id]={start:today(),stamps:[]};save();drawRoom()};return}
+  $('quit').onclick=()=>{const b=$('quit');if(b.dataset.c){delete st.c[s.id];save();closeRoom()}else{b.dataset.c=1;b.textContent='記録が消えます。本当にやめる？'}};
+  practice();
+}
+function mission(){const s=R.s;if(done(s)||stampedToday(s))return;
+  const p=$('prac');const d=document.createElement('div');d.className='box';d.style.textAlign='center';
+  d.innerHTML=`<p class="ok-msg" style="margin:0 0 10px">今日の課題クリア！</p><button class="b" id="stampBtn" style="min-height:56px;font-size:18px;padding:0 34px">ハンコを押す</button>`;
+  p.prepend(d);$('stampBtn').onclick=stamp;d.scrollIntoView({behavior:'smooth',block:'center'})}
+function stamp(){const s=R.s;co(s.id).stamps.push(today());save();confetti();fever(done(s));sfx(done(s)?'complete':'stamp');drawRoom();renderAll()}
+function fever(fin){const f=document.createElement('div');f.className='fever';f.textContent=fin?'COMPLETE!':'FEVER!';document.body.appendChild(f);setTimeout(()=>f.remove(),1400)}
+function confetti(){for(let i=0;i<40;i++){const c=document.createElement('i');c.className='conf';c.style.left=Math.random()*100+'vw';c.style.background=RAIN[i%6];c.style.animationDelay=Math.random()*.3+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),1800)}}
+
+function practice(){const s=R.s;({pi:pPi,flash:pFlash,calc:pCalc,check:pCheck,timer:pTimer}[s.k]||pDeck)(s)}
+
+/* deck: pairs / seq / say */
+function unlocked(s){return done(s)?s.items.length:Math.min(s.items.length,dayOf(s)*s.per)}
+function card(s,i){
+  if(s.k==='pairs')return{q:s.qt.replace('{q}',s.items[i][0]),a:s.items[i][1]};
+  if(s.k==='say')return{q:s.items[i],a:'3回連続でかまずに言えた？'};
+  return{q:i?`「${s.items[i-1]}」の次は？`:'最初は？',a:s.items[i]};
+}
+function pDeck(s){
+  const u=unlocked(s),from=done(s)?0:Math.max(0,u-s.per),p=$('prac');
+  const line=i=>s.k==='pairs'?`<li><span>${esc(s.items[i][0])}</span><b>${esc(s.items[i][1])}</b></li>`:`<li><b>${esc(s.items[i])}</b></li>`;
+  p.innerHTML=`<div class="box"><h4>${done(s)?'ぜんぶ':'きょう覚えるもの'}</h4><ul class="newl">${Array.from({length:u-from},(_,j)=>line(from+j)).join('')}</ul>
+    ${done(s)?'':`<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">ぜんぶ見る（${s.items.length}個）</summary><ul class="newl" style="margin-top:6px">${s.items.map((_,i)=>line(i)).join('')}</ul></details>`}${from>0?`<details style="margin-top:8px"><summary style="cursor:pointer;font-weight:800">これまでの分を見る（${from}個）</summary><ul class="newl" style="margin-top:6px">${Array.from({length:from},(_,i)=>line(i)).join('')}</ul></details>`:''}
+    <div class="row" style="margin-top:12px"><button class="b" id="test">${s.k==='say'?'練習スタート':'テストする'}（${u}個）</button></div></div><div id="fcw"></div>`;
+  $('test').onclick=()=>{let q=[...Array(u).keys()];if(s.k==='pairs')q.sort(()=>Math.random()-.5);let ok=0;
+    const next=()=>{const w=$('fcw');if(!q.length){w.innerHTML=`<p class="ok-msg">全部できました！（${ok}個）</p>`;mission();return}
+      const i=q[0],c=card(s,i);
+      w.innerHTML=`<div class="fc"><div class="q">${esc(c.q)}</div><div class="a" id="ans" hidden>${esc(c.a)}</div><p style="margin:0;color:var(--mute);font-size:14px">のこり ${q.length}個</p></div>
+        <div class="row" id="fb">${s.k==='say'?'':`<button class="b" id="show">答えを見る</button>`}</div>`;
+      const judge=()=>{$('ans').hidden=false;$('fb').innerHTML=`<button class="b" id="y" style="--k:var(--mi)">${s.k==='say'?'言えた！':'覚えてた'}</button><button class="b w" id="n">まだ</button>`;
+        $('y').onclick=()=>{q.shift();ok++;sfx('ok');next()};$('n').onclick=()=>{q.push(q.shift());next()}};
+      s.k==='say'?judge():($('show').onclick=judge)};
+    next();$('fcw').scrollIntoView({behavior:'smooth',block:'start'})};
+}
+
+/* pi */
+function piHTML(tg){const L=Math.max(30,tg);return '3.'+[...PI.slice(0,L)].map((c,i)=>`${i&&i%10===0?' ':''}<span style="${i<tg?'color:var(--k);font-weight:400':'opacity:.3'}">${c}</span>`).join('')}
+function allList(s){
+  if(s.k==='pi')return`<div class="box"><h4>覚える30桁</h4><div class="digits" style="color:var(--k)">3.${PI.slice(0,30).replace(/(\d{10})/g,'$1 ')}</div></div>`;
+  if(!s.items||s.k==='check')return'';
+  return`<div class="box"><h4>覚えるもの（全部で${s.items.length}個）</h4><ul class="newl">${s.items.map(x=>s.k==='pairs'?`<li><span>${esc(x[0])}</span><b>${esc(x[1])}</b></li>`:`<li><b>${esc(x)}</b></li>`).join('')}</ul></div>`;
+}
+function pPi(s){
+  const tg=done(s)?120:dayOf(s),p=$('prac');
+  p.innerHTML=`<div class="box"><h4>お手本（ゴールの${Math.max(30,tg)}桁・今日は${tg}桁目まで）</h4><div class="digits">${piHTML(tg)}</div>
+    <label for="piIn" style="font-weight:800;font-size:14px">見ないで「3.」のあとから打ってね</label><input class="pin" id="piIn" inputmode="numeric" autocomplete="off" placeholder="14159…">
+    <div class="row" style="margin-top:10px;justify-content:space-between"><span style="font-weight:800">今回 <span id="piN">0</span> 桁・ベスト ${st.pi} 桁</span><button class="b w" id="piR">やり直す</button></div><p class="msg" id="piM"></p></div>`;
+  const inp=$('piIn');
+  inp.oninput=()=>{const v=inp.value.replace(/\D/g,'');inp.value=v;let n=0;while(n<v.length&&v[n]===PI[n])n++;$('piN').textContent=n;
+    if(n>st.pi){st.pi=n;save()}
+    if(n<v.length){sfx('ng');$('piM').textContent=`${n+1}桁目は「${PI[n]}」でした`;inp.disabled=true}
+    else if(n>=tg&&!done(s)){sfx('ok');$('piM').textContent=`${tg}桁クリア！`;inp.disabled=true;mission()}};
+  $('piR').onclick=()=>{inp.disabled=false;inp.value='';$('piN').textContent=0;$('piM').textContent='';inp.focus()};
+}
+
+/* flash */
+function pFlash(s){
+  let lv=done(s)?10:dayOf(s);const p=$('prac');
+  p.innerHTML=`<div class="box"><div class="row" style="justify-content:space-between"><h4 style="margin:0">レベル <select id="fl" style="min-height:40px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:0 8px">${FL.map((f,i)=>`<option value="${i+1}" ${i+1===lv?'selected':''} ${!done(s)&&i+1>lv?'disabled':''}>${i+1}：${f[0]}桁×${f[1]}口・${f[2]/1000}秒</option>`).join('')}</select></h4></div>
+    <div class="flash" id="fb">READY</div><div class="row"><input class="pin" id="fi" inputmode="numeric" placeholder="合計は？" style="flex:1 1 140px" disabled><button class="b" id="fg" style="min-height:52px">スタート</button></div><p class="msg" id="fm"></p></div>`;
+  let ans=null;
+  const go=()=>{clearT();lv=+$('fl').value;const[d,n,ms]=FL[lv-1],lo=d===1?1:10,hi=d===1?9:99;
+    const nums=Array.from({length:n},()=>rnd(lo,hi));ans=null;$('fi').value='';$('fi').disabled=true;$('fm').textContent='';$('fg').disabled=true;
+    let i=0;const tick=()=>{if(i<n){$('fb').textContent=nums[i++];tmr.push(setTimeout(()=>{$('fb').textContent='';tmr.push(setTimeout(tick,150))},ms))}
+      else{$('fb').textContent='？';ans=nums.reduce((a,b)=>a+b,0);$('fi').disabled=false;$('fi').focus();$('fg').disabled=false;$('fg').textContent='答え合わせ'}};
+    $('fb').textContent='';tmr.push(setTimeout(tick,600))};
+  const judge=()=>{const v=+$('fi').value;$('fb').textContent=ans;
+    if(v===ans){sfx('ok');$('fm').textContent='正解！';if(lv>=dayOf(s))mission()}else{sfx('ng');$('fm').textContent=`おしい！答えは ${ans}`}
+    ans=null;$('fi').disabled=true;$('fg').textContent='もう一回'};
+  $('fg').onclick=()=>ans!==null&&$('fi').value!==''?judge():go();
+  $('fi').onkeydown=e=>{if(e.key==='Enter'&&ans!==null)judge()};
+}
+
+/* calc */
+function calcLabel(s,d){
+  if(s.id==='k19')return`${10+d}の段`;
+  if(s.id==='mul2')return d<=5?'2桁×1桁':d<=10?'2桁×11〜19':d<=20?'2桁×2桁（50まで）':'2桁×2桁';
+  return{x11:'2桁×11',sq5:'5で終わる2桁の二乗',tax:'税込み価格'}[s.id];
+}
+function gen(s,d){
+  if(s.id==='x11'){const a=rnd(10,99);return[`${a} × 11`,a*11]}
+  if(s.id==='sq5'){const n=rnd(1,9)*10+5;return[`${n}²`,n*n]}
+  if(s.id==='tax'){const p=rnd(10,999)*10;return[`${p.toLocaleString()}円 → 税込み？`,p*11/10]}
+  if(s.id==='k19'){const a=Math.random()<.75?10+d:rnd(11,10+d),b=rnd(2,19);return[`${a} × ${b}`,a*b]}
+  const a=rnd(11,99),b=d<=5?rnd(2,9):d<=10?rnd(11,19):d<=20?rnd(11,50):rnd(11,99);return[`${a} × ${b}`,a*b];
+}
+const TIP={x11:'両端の数字はそのまま、真ん中に「2つの数字の合計」。合計が10以上なら左に1くり上げ。',sq5:'十の位の数×（その数＋1）のうしろに25をつける。',tax:'値段の1割（0を1つとった数）を足す。',k19:'(a+bの一の位)×10 ＋ 一の位どうしのかけ算。例：13×14＝(13+4)×10＋3×4＝182',mul2:'分けて足す。例：23×47＝23×40＋23×7'};
+function pCalc(s){
+  const d=done(s)?s.days:dayOf(s),p=$('prac');let ok=0,cur;
+  p.innerHTML=`<div class="box"><h4>${esc(calcLabel(s,d))}</h4><p style="margin:0 0 8px;font-size:14px">💡 ${esc(TIP[s.id])}</p>
+    <div class="fc"><div class="q" id="cq"></div></div><div class="row"><input class="pin" id="ci" inputmode="numeric" placeholder="答え" style="flex:1 1 140px"><button class="b" id="cg" style="min-height:52px">答える</button></div>
+    <p class="msg" id="cm"></p><p style="margin:0;font-weight:800">正解 <span id="cn">0</span> / 5</p></div>`;
+  const nx=()=>{cur=gen(s,d);$('cq').textContent=cur[0];$('ci').value='';$('ci').focus()};
+  const ans=()=>{if($('ci').value==='')return;const v=+$('ci').value.replace(/,/g,'');
+    if(v===cur[1]){ok++;sfx('ok');$('cm').textContent='正解！'}else{sfx('ng')}if(v!==cur[1])$('cm').textContent=`おしい！ ${cur[0]} ＝ ${cur[1].toLocaleString()}`;
+    $('cn').textContent=Math.min(ok,5);if(ok===5)mission();nx()};
+  $('cg').onclick=ans;$('ci').onkeydown=e=>{if(e.key==='Enter')ans()};nx();
+}
+
+/* checklist */
+function pCheck(s){
+  const n=co(s.id).stamps.length,cur=done(s)?-1:dayOf(s)-1,p=$('prac');
+  p.innerHTML=`<div class="box"><h4>ステップ（1日1ステップ）</h4><ol class="steps">${s.items.map((x,i)=>`<li class="${i<n?'ok':i===cur&&!stampedToday(s)?'cur':''}">${esc(x)}</li>`).join('')}</ol>
+    ${cur>=0&&!stampedToday(s)?`<div class="row" style="margin-top:12px"><button class="b" id="ck">今日のステップができた！</button></div>`:''}</div>`;
+  if($('ck'))$('ck').onclick=()=>{$('ck').remove();mission()};
+}
+
+/* timer */
+function pTimer(s){
+  const p=$('prac'),hide=s.target===60000?0:3000;let t0=0,raf=0;
+  p.innerHTML=`<div class="box"><h4>${s.target/1000}秒ぴったりで止めよう（誤差${s.tol/1000}秒以内でクリア）</h4>
+    <div class="flash" id="tb">0.00</div><div class="row"><button class="b" id="tg" style="min-height:56px;font-size:18px;padding:0 34px">スタート</button></div><p class="msg" id="tm"></p></div>`;
+  const loop=()=>{const e=performance.now()-t0;$('tb').textContent=e<hide?(e/1000).toFixed(2):(hide===0?'目を閉じて…':'??.??');raf=requestAnimationFrame(loop)};
+  $('tg').onclick=()=>{if(!t0){t0=performance.now();$('tm').textContent='';$('tg').textContent='ストップ！';loop()}
+    else{cancelAnimationFrame(raf);const e=performance.now()-t0,df=e-s.target;t0=0;$('tb').textContent=(e/1000).toFixed(2);$('tg').textContent='もう一回';
+      const ok=Math.abs(df)<=s.tol;$('tm').textContent=`${df>=0?'+':''}${(df/1000).toFixed(2)}秒 ${ok?'クリア！':'おしい！'}`;sfx(ok?'ok':'ng');if(ok)mission()}};
+}
+
+/* 辞令 */
+$('cName').value=st.name||'';
+$('cName').oninput=()=>{st.name=$('cName').value;save();drawCard()};
+$('cSkill').onchange=drawCard;
+function renderCardSel(){
+  const got=S.filter(s=>co(s.id)),cur=$('cSkill').value;
+  $('cSkill').innerHTML=got.length?got.map(s=>`<option value="${s.id}">${esc(s.n)}（${done(s)?'習得':'修行中'}）</option>`).join(''):'<option value="">まだありません</option>';
+  if(got.some(s=>s.id===cur))$('cSkill').value=cur;drawCard();
+}
+function drawCard(){
+  const s=S.find(x=>x.id===$('cSkill').value),nm=$('cName').value.trim()||'あなた',d=new Date();
+  $('paper').innerHTML=s?`<div class="tape t1"></div><div class="tape t2"></div><span class="stk s1">★</span><span class="stk s2">OFFICIAL!</span><p class="eng">CERTIFICATE OF SKILL</p><h3>辞令</h3><p class="who">${esc(nm)} 殿</p><p class="main">貴殿を<b>「${esc(s.n)}」係${done(s)?'':'（修行中）'}</b>に任命する。<br>${done(s)?`${s.days}日間の修行をやりとげ、${esc(s.g)}ようになったことをここに認める。`:`現在${co(s.id).stamps.length}日目。引き続き修行にはげむこと。`}</p>
+    <p class="foot">${d.getFullYear()}年${d.getMonth()+1}月${d.getDate()}日<br>特技爆増委員会 委員長</p><div class="hanko">特技<br>爆増</div>`
+    :`<div class="tape t1"></div><div class="tape t2"></div><p class="eng">CERTIFICATE OF SKILL</p><h3>辞令</h3><p class="main" style="margin-top:20px">特技に入門すると、ここで任命されます。</p><div class="hanko">特技<br>爆増</div>`;
+}
+
+$('wipe').onclick=()=>{const b=$('wipe');if(b.dataset.c){st={c:{},name:st.name,pi:0};save();renderAll();b.textContent='記録をリセット';delete b.dataset.c}else{b.dataset.c=1;b.textContent='本当に全部リセットする？'}};
+
+document.querySelectorAll('.nskills').forEach(e=>e.textContent=S.length);
+function renderAll(){renderRank();renderToday();renderList();renderCardSel()}
+renderAll();show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
