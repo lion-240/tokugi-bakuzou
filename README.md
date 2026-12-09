@@ -23,3 +23,6 @@
 
 企画・デザイン：lion-240
 制作：Claude と一緒に作りました
+
+---
+作品一覧・直し方の手順は [ポートフォリオの引き継ぎメモ](https://github.com/lion-240/lion-240.github.io#readme) を見てください。
